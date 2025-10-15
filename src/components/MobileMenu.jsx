@@ -1,18 +1,9 @@
-import { useEffect } from 'react'
+import { useEffect, memo } from 'react'
 import { Link } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
 import { setMenuToggle, selectMenuToggle } from '@/redux/commonSlice'
 import PropTypes from 'prop-types'
-
-MobileMenu.propTypes = {
-  linkList: PropTypes.arrayOf(
-    PropTypes.shape({
-      title: PropTypes.string,
-      path: PropTypes.string
-    })
-  )
-}
-export default function MobileMenu({ linkList }) {
+const MobileMenu = memo(function MobileMenu({ linkList }) {
   const dispatch = useDispatch()
   const menuToggle = useSelector(selectMenuToggle)
   useEffect(() => {
@@ -54,4 +45,13 @@ export default function MobileMenu({ linkList }) {
       </nav>
     </div>
   )
+})
+MobileMenu.propTypes = {
+  linkList: PropTypes.arrayOf(
+    PropTypes.shape({
+      title: PropTypes.string,
+      path: PropTypes.string
+    })
+  )
 }
+export default MobileMenu

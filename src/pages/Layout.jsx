@@ -1,6 +1,6 @@
 import { Outlet } from 'react-router-dom'
 import { useEffect } from 'react'
-import { LayoutProvider } from '@/components/LayoutContext'
+import LayoutProvider from '@/components/LayoutProvider'
 
 import Loading from '@/components/Loading'
 import ProcessLoader from '@/components/ProcessLoader'

@@ -1,11 +1,8 @@
-import { useState } from 'react'
+import { useState, memo } from 'react'
 import PropTypes from 'prop-types'
 import { LayoutContext } from '@/contexts/LayoutContext'
 
-LayoutProvider.propTypes = {
-  children: PropTypes.node
-}
-export function LayoutProvider({ children }) {
+const LayoutProvider = memo(function LayoutProvider({ children }) {
   const [cartList, setCartList] = useState({})
 
   const [isLoading, setIsLoading] = useState(false)
@@ -17,4 +14,8 @@ export function LayoutProvider({ children }) {
     setIsLoading
   }
   return <LayoutContext.Provider value={contextValue}>{children}</LayoutContext.Provider>
+})
+LayoutProvider.propTypes = {
+  children: PropTypes.node
 }
+export default LayoutProvider

@@ -1,38 +1,25 @@
 import { Link } from 'react-router-dom'
+import { memo, useCallback } from 'react'
 import PropTypes from 'prop-types'
-ProductItem.propTypes = {
-  productData: PropTypes.shape({
-    id: PropTypes.string,
-    category: PropTypes.string,
-    description: PropTypes.string,
-    imageUrl: PropTypes.string,
-    imagesUrl: PropTypes.arrayOf(PropTypes.string),
-    is_enabled: PropTypes.number,
-    origin_price: PropTypes.number,
-    price: PropTypes.number,
-    title: PropTypes.string,
-    unit: PropTypes.string
-  }),
-  textContentClass: PropTypes.string,
-  imageClass: PropTypes.string,
-  itemClass: PropTypes.string,
-  handleAddToCart: PropTypes.func
-}
-export default function ProductItem({
+
+const ProductItemMemo = memo(function ProductItem({
   imageClass,
   productData,
   textContentClass,
   handleAddToCart,
   itemClass
 }) {
-  function handleButtonClick(e) {
-    e.stopPropagation()
-    e.preventDefault()
-    handleAddToCart({
-      product_id: productData.id,
-      qty: 1
-    })
-  }
+  const handleButtonClick = useCallback(
+    function handleButtonClick(e) {
+      e.stopPropagation()
+      e.preventDefault()
+      handleAddToCart({
+        product_id: productData.id,
+        qty: 1
+      })
+    },
+    [handleAddToCart, productData.id]
+  )
   return (
     <Link
       to={`/product/${productData.id}`}
@@ -79,4 +66,24 @@ export default function ProductItem({
       </div>
     </Link>
   )
+})
+
+ProductItemMemo.propTypes = {
+  productData: PropTypes.shape({
+    id: PropTypes.string,
+    category: PropTypes.string,
+    description: PropTypes.string,
+    imageUrl: PropTypes.string,
+    imagesUrl: PropTypes.arrayOf(PropTypes.string),
+    is_enabled: PropTypes.number,
+    origin_price: PropTypes.number,
+    price: PropTypes.number,
+    title: PropTypes.string,
+    unit: PropTypes.string
+  }),
+  textContentClass: PropTypes.string,
+  imageClass: PropTypes.string,
+  itemClass: PropTypes.string,
+  handleAddToCart: PropTypes.func
 }
+export default ProductItemMemo

@@ -160,7 +160,11 @@ export default function SingleProduct() {
               </div>
             </div>
             <div className="flex flex-col">
-              <div className="editor-content">{productContent.description}</div>
+              <div
+                className="editor-content"
+                dangerouslySetInnerHTML={{ __html: productContent.description }}
+              ></div>
+              {JSON.stringify(productContent.description)}
             </div>
             <div className="flex flex-col">
               <div

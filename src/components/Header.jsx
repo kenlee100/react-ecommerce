@@ -1,23 +1,15 @@
 import { NavLink } from 'react-router-dom'
+import { memo } from 'react'
 import PropTypes from 'prop-types'
 import { useDispatch, useSelector } from 'react-redux'
 
 import { selectCartsData } from '@/redux/cartSlice'
 import { setMenuToggle, selectMenuToggle } from '@/redux/commonSlice'
-Header.propTypes = {
-  linkList: PropTypes.arrayOf(
-    PropTypes.shape({
-      title: PropTypes.string,
-      path: PropTypes.string
-    })
-  ),
-  children: PropTypes.node
-}
-export default function Header({ linkList, children }) {
+
+const Header = memo(function Header({ linkList, children }) {
   const dispatch = useDispatch()
   const menuToggle = useSelector(selectMenuToggle)
   const cartCount = useSelector(selectCartsData).carts.length
-
   return (
     <header className="sticky inset-x-0 top-0 z-50 bg-neutral-100 shadow-md lg:h-auto">
       <div className="container">
@@ -73,4 +65,14 @@ export default function Header({ linkList, children }) {
       {children}
     </header>
   )
+})
+Header.propTypes = {
+  linkList: PropTypes.arrayOf(
+    PropTypes.shape({
+      title: PropTypes.string,
+      path: PropTypes.string
+    })
+  ),
+  children: PropTypes.node
 }
+export default Header
